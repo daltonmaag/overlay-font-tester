@@ -8,6 +8,20 @@ extracted from the dropped fonts automatically.
 
 ![Screenshot of the web page showing Roboto VF against Roboto Flex](./screenshot_roboto.png)
 
+## Update the deployment to GitHub Pages
+
+1. Build the project with `npm ci && npm run build-only`
+2. Commit the new build artifacts (just the file `dist/index.html`) to the `gh-pages` branch:
+
+```bash
+npm ci && npm run build-only
+cp dist/index.html /tmp/index.html
+git checkout gh-pages
+cp /tmp/index.html .
+git add index.html && git commit -m"Update index.html"
+git push
+```
+
 ## Development notes from the Vue project template
 
 This template should help get you started developing with Vue 3 in Vite.
